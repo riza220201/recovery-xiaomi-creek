@@ -19,7 +19,7 @@
 #
 
 # screen settings
-OF_SCREEN_H := 2400
+OF_SCREEN_H := 2340
 OF_STATUS_H := 95
 OF_STATUS_INDENT_LEFT := 56
 OF_STATUS_INDENT_RIGHT := 48
@@ -35,8 +35,11 @@ OF_NO_TREBLE_COMPATIBILITY_CHECK := 1
 # default keymaster service version
 OF_DEFAULT_KEYMASTER_VERSION := 4.1
 
-# flashlight
+# flashlight: led:torch_0 holds the current (mA) and led:switch_0 turns the LED on; both are needed.
+# PATH1 is our own folder: "brightness" links to led:torch_0 (init.recovery.qcom.rc) and "max_brightness" caps
+# the current at 100 mA, because OrangeFox writes the maximum and the driver's own is 500.
 OF_FL_PATH1 := /system/etc/flashlight
+OF_FL_PATH2 := /sys/class/leds/led:switch_0
 
 # ensure that /sdcard is bind-unmounted before f2fs data repair or format
 OF_UNBIND_SDCARD_F2FS := 1
