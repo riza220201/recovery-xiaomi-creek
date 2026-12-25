@@ -1,56 +1,36 @@
-# OrangeFox device tree for Xiaomi Snapdragon 685 (SM6225-AD) devices
-## 1. Xiaomi Redmi Note _12_ 4G (codenamed _topaz_ / _tapas_)
-## 2. Xiaomi Redmi Note _13_ 4G (codenamed _sapphire_ / _sapphiren_)
-## 3. Xiaomi Redmi 15 4G/POCO M7 4G (codenamed _creek_)
+# OrangeFox for the Redmi 15 4G / POCO M7 4G (`creek`)
 
-## Device specifications
+OrangeFox Recovery R12.0 (`fox_12.1`) for creek only (Qualcomm SM6225). It installs to the phone's own `recovery`
+partition.
 
-Device                  | Xiaomi Redmi Note 12 4G / Redmi Note 13 4G / Redmi 15 4G /POCO M7 4G
------------------------:|:-------------------------------------
-SoC                     | Qualcomm Snapdragon® 685 (SM6225)
-CPU                     | Octa-core (4x2.8 GHz Cortex-A73 & 4x1.9 GHz Cortex-A53)
-GPU                     | Adreno 610
-Memory                  | 4/6/8 GB RAM
-Shipped Android Version | 13.0 / Android 15, HyperOS 2
-Storage                 | 64/128/256 GB (UFS 2.2)
-MicroSD                 | Up to 1024 GB (1TB)
-Battery                 | Non-removable Li-Po 5000 mAh
-Dimensions              | 165.7 x 76 x 7.9 mm
-Display                 | 1080 x 2400 pixels, 6.67 inches (~395 ppi density), AMOLED, 120Hz, Dolby Vision
+Based on OrangeFox's shared tree for topaz, tapas, sapphire and creek
+([OrangeFox/device/topaz](https://gitlab.com/OrangeFox/device/topaz), up to `b2bb6d1`); its history is kept here.
+On one of the other phones, use that tree.
 
-## Device pictures
+## What differs from the shared tree
 
-![ Redmi Note 12 4G ](https://i02.appmifile.com/224_operator_sg/10/03/2023/cdf4a7f40a92668d1c8fe2fcc5045ea8.png "Redmi Note 12 4G")
-![ Redmi Note 13 4G ](https://i02.appmifile.com/mi-com-product/fly-birds/redmi-note-13/PC/bac9e4d29124ae838486e7f567d14361.jpg?f=webp "Redmi Note 13 4G")
-![ Redmi 15 4G/POCO M7 4G ](https://fdn2.gsmarena.com/vv/pics/xiaomi/xiaomi-poco-m7-4g-2.jpg?f=webp "Redmi 15 4G/POCO M7 4G")
+- Named and built for creek; the installer accepts no other phone.
+- Screen height 2340 instead of 2400: the interface was squeezed to 97.5 %.
+- Flashlight: creek's LED is `led:torch_0` + `led:switch_0`; the shared tree wrote to `led:torch`, which creek
+  does not have. Limited to 100 mA.
+- `mkfs.erofs`, `fsck.erofs` and `dump.erofs` are included, for zips that rebuild erofs partitions.
+- `/dsp` is ext4, and the boot and super sizes are creek's.
 
-## Features
+## Status
 
-Works:
+Built on 25/12/2026. Compared file by file with the build of the shared tree that boots on creek: only the changes
+above differ, and every kernel module is the same. **This build itself has not been booted yet.** The flashlight
+fix comes from creek's kernel source and still needs a test on a phone.
 
-- [X] ADB
-- [X] Decryption
-- [X] Display
-- [X] Fastbootd
-- [X] Flashing
-- [X] MTP
-- [X] Sideload
-- [X] USB OTG
-- [X] MicroSD Card
-- [X] Vibrator
-- [X] Touchscreen
-- [X] Flashlight (except for _creek_)
+## Build
 
-## Building
+    # sync OrangeFox: https://gitlab.com/OrangeFox/sync  (--branch 12.1 --path ~/fox_12.1)
+    git clone https://github.com/riza220201/recovery-xiaomi-creek ~/fox_12.1/device/xiaomi/creek
+    # external/erofs-utils: replace it with AOSP's 1.8.3 or newer (12.1's has no recovery tools)
+    ~/fox_12.1/device/xiaomi/creek/tools/build.sh
 
-You can find a full compile guide for OrangeFox [Here](https://wiki.orangefox.tech/en/dev/building)
-
-_Lunch_ command :
-
-```
-lunch twrp_topaz-eng && mka adbd recoveryimage
-```
+The result is `out/target/product/creek/OrangeFox-*.img` and `.zip`.
 
 ## Credits
-- [Original tapas tree by chickendrop89](https://github.com/chickendrop89/orangefox_device_xiaomi_tapas.git)
 
+The OrangeFox team, and [chickendrop89's tapas tree](https://github.com/chickendrop89/orangefox_device_xiaomi_tapas).

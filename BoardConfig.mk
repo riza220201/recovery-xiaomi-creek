@@ -135,4 +135,7 @@ TW_NO_SCREEN_BLANK := true
 
 # python
 TW_INCLUDE_PYTHON := true
+
+# erofs tools, for zips that rebuild erofs partitions (needs erofs-utils >= 1.8.3, see tools/build.sh)
+TARGET_RECOVERY_DEVICE_MODULES += mkfs.erofs.recovery dump.erofs.recovery fsck.erofs.recovery
 #
